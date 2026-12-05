@@ -35,6 +35,9 @@ crashlytics-build.properties
 # Left behind in the project folder by a browser build
 /Data/
 
+# Where the browser build is made before it is copied to docs
+/Builds/ContactTime/
+
 # Editor automation bridge (embedded package, not needed to build)
 /Packages/com.coplaydev.unity-mcp/
 

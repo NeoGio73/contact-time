@@ -18,6 +18,9 @@ namespace ContactTime.EditorTools
     public static class ContactWebBuild
     {
         public const string OutputFolder = "docs";
+        // Unity names a build's files after the folder it builds into, so the build is made in a
+        // folder called ContactTime and then copied over docs: the files stay ContactTime.*.
+        const string StagingFolder = "Builds/ContactTime";
         const string ResultFile = "Builds/contact_time_build_result.txt";
 
         [MenuItem("Contact Time/Build for the Browser")]
@@ -25,6 +28,7 @@ namespace ContactTime.EditorTools
         {
             string projectRoot = Directory.GetParent(Application.dataPath).FullName;
             string output = Path.Combine(projectRoot, OutputFolder);
+            string staging = Path.Combine(projectRoot, StagingFolder);
             string resultPath = Path.Combine(projectRoot, ResultFile);
             Directory.CreateDirectory(Path.GetDirectoryName(resultPath));
             // The scripts only compile for the browser when the browser is the project's active
@@ -52,10 +56,11 @@ namespace ContactTime.EditorTools
                     setAside.Add(folder);
                 }
                 ConfigurePlayer();
+                ContactPackages.EnsureOutlineFeature();
                 var options = new BuildPlayerOptions
                 {
                     scenes = new[] { ContactSceneBuilder.ScenePath },
-                    locationPathName = output,
+                    locationPathName = staging,
                     target = BuildTarget.WebGL,
                     options = BuildOptions.None
                 };
@@ -67,8 +72,7 @@ namespace ContactTime.EditorTools
                     foreach (BuildStepMessage message in step.messages)
                         if (message.type == LogType.Error || message.type == LogType.Exception) text += "\nERROR: " + message.content;
                 File.WriteAllText(resultPath, text);
-                // tells GitHub Pages to serve the folder as it is, without its site generator
-                if (summary.result == BuildResult.Succeeded) File.WriteAllText(Path.Combine(output, ".nojekyll"), "");
+                if (summary.result == BuildResult.Succeeded) Publish(staging, output);
                 Debug.Log("Contact Time: browser build " + summary.result + " -> " + output);
             }
             catch (System.Exception e)
@@ -80,6 +84,26 @@ namespace ContactTime.EditorTools
             {
                 foreach (string folder in setAside) AssetDatabase.MoveAsset(folder + Aside, folder);
             }
+        }
+
+        /// <summary>Replaces the published folder with a fresh copy of the build, so that nothing from an older build is left in it.</summary>
+        static void Publish(string from, string to)
+        {
+            // only ever clears a folder that holds a build (or nothing), never anything else
+            if (Directory.Exists(to))
+            {
+                bool isBuild = File.Exists(Path.Combine(to, "index.html")) && Directory.Exists(Path.Combine(to, "Build"));
+                bool isEmpty = Directory.GetFileSystemEntries(to).Length == 0;
+                if (!isBuild && !isEmpty) throw new System.InvalidOperationException(to + " does not look like a build folder; it was left alone.");
+                Directory.Delete(to, true);
+            }
+            foreach (string dir in Directory.GetDirectories(from, "*", SearchOption.AllDirectories))
+                Directory.CreateDirectory(Path.Combine(to, dir.Substring(from.Length).TrimStart('\\', '/')));
+            Directory.CreateDirectory(to);
+            foreach (string file in Directory.GetFiles(from, "*", SearchOption.AllDirectories))
+                File.Copy(file, Path.Combine(to, file.Substring(from.Length).TrimStart('\\', '/')), true);
+            // tells GitHub Pages to serve the folder as it is, without its site generator
+            File.WriteAllText(Path.Combine(to, ".nojekyll"), "");
         }
 
         /// <summary>

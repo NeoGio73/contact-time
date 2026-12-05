@@ -58,6 +58,19 @@
         </div>
         <p class="stage-name" id="stage-name" aria-hidden="true"></p>
         <p class="stage-note" id="stage-note" role="status"></p>
+        <div class="alert-box" data-kind="mistake" id="dilution-box" hidden>
+          <p class="alert-text">Dilute the bleach with water in the measuring cylinder: how strong?</p>
+          <p class="alert-buttons" id="dilution-buttons"></p>
+        </div>
+        <p class="held-note" id="held-note" role="status"></p>
+        <div class="clock-bar">
+          <span class="clock-label">Contact clock (min:s)</span>
+          <span class="clock" id="clock">0:00</span>
+          <button type="button" class="quiet-button" id="wait-1">Wait 1 min</button>
+          <button type="button" class="quiet-button" id="wait-5">Wait 5 min</button>
+          <button type="button" class="quiet-button" id="clock-toggle" aria-pressed="false">Stop the clock</button>
+          <span class="clock-status" id="clock-status"></span>
+        </div>
         <div class="stage-controls">
           <div class="views" role="group" aria-label="Camera view">
             <button type="button" class="view-button" data-view="room" aria-pressed="false">The room</button>
@@ -80,23 +93,6 @@
         <p class="how-line">To use something, click it to pick it up, then click the worktop or the tray.</p>
         <ol class="routine" id="procedure" aria-label="Procedure"></ol>
         <p class="fine">A green number means the step has been done, not that it was done well: the door decides that.</p>
-
-        <div class="clock-bar">
-          <span class="clock-label">Contact clock (min:s)</span>
-          <span class="clock" id="clock">0:00</span>
-          <span class="clock-status" id="clock-status"></span>
-        </div>
-        <div class="clock-bar">
-          <button type="button" class="quiet-button" id="wait-1">Wait 1 min</button>
-          <button type="button" class="quiet-button" id="wait-5">Wait 5 min</button>
-          <button type="button" class="quiet-button" id="clock-toggle" aria-pressed="false">Stop the clock</button>
-        </div>
-        <p class="held-note" id="held-note" role="status"></p>
-
-        <div class="alert-box" data-kind="mistake" id="dilution-box" hidden>
-          <p class="alert-text">Dilute the bleach with water in the measuring cylinder: how strong?</p>
-          <p class="alert-buttons" id="dilution-buttons"></p>
-        </div>
 
         <h3 class="routine-title">Bench record</h3>
         <table class="data-table" id="record-table">

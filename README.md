@@ -48,7 +48,9 @@ Rebuild Scene); the browser build by Contact Time > Build for the Browser.
 The room uses bought models that may not be passed on as files, so they are not in this
 repository: three sets of Mixall's "Laboratories - Big Pack" from the Unity Asset Store, and a box
 of gloves, a paper towel dispenser and a wash bottle from BlenderKit. Without them the scene
-builder cannot place those props. `HANDOFF.md` says where each one goes and how the project is
+builder cannot place those props. The gold outline under the pointer comes from Highlight Plus
+(Kronnect, Unity Asset Store), also not included: without it the room works with no outline, and
+the two renderer assets under `Assets/Settings` report a missing feature. `HANDOFF.md` says where each one goes and how the project is
 laid out.
 
 ## License

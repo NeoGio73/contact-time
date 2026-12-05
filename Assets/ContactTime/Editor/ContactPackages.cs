@@ -1,5 +1,7 @@
 using System.Reflection;
+using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 namespace ContactTime.EditorTools
 {
@@ -37,6 +39,47 @@ namespace ContactTime.EditorTools
             System.Type e = Find(enumName) ?? owner.Assembly.GetType(enumName);
             if (e == null) return null;
             try { return System.Enum.Parse(e, value); } catch { return null; }
+        }
+
+        /// <summary>
+        /// Highlight Plus draws nothing until its renderer feature is on the pipeline's renderer. This
+        /// adds it, once, to every renderer under Assets/Settings (the browser build uses Mobile_Renderer,
+        /// the editor PC_Renderer). Does nothing without the package.
+        /// </summary>
+        public static void EnsureOutlineFeature()
+        {
+            System.Type featureType = Find("HighlightPlus.HighlightPlusRenderPassFeature");
+            if (featureType == null) return;
+            bool changed = false;
+            foreach (string guid in AssetDatabase.FindAssets("t:ScriptableRendererData", new[] { "Assets/Settings" }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                var data = AssetDatabase.LoadAssetAtPath<ScriptableRendererData>(path);
+                if (data == null) continue;
+                bool has = false;
+                foreach (ScriptableRendererFeature f in data.rendererFeatures)
+                    if (f != null && f.GetType() == featureType) has = true;
+                if (has) continue;
+
+                var feature = (ScriptableRendererFeature)ScriptableObject.CreateInstance(featureType);
+                feature.name = "HighlightPlusRenderPassFeature";
+                AssetDatabase.AddObjectToAsset(feature, data);
+                string unused; long localId;
+                AssetDatabase.TryGetGUIDAndLocalFileIdentifier(feature, out unused, out localId);
+                // the renderer keeps its features in a list and their file ids in a second list beside it
+                var so = new SerializedObject(data);
+                SerializedProperty features = so.FindProperty("m_RendererFeatures");
+                SerializedProperty map = so.FindProperty("m_RendererFeatureMap");
+                features.arraySize++;
+                features.GetArrayElementAtIndex(features.arraySize - 1).objectReferenceValue = feature;
+                map.arraySize++;
+                map.GetArrayElementAtIndex(map.arraySize - 1).longValue = localId;
+                so.ApplyModifiedPropertiesWithoutUndo();
+                EditorUtility.SetDirty(data);
+                changed = true;
+                Debug.Log("Contact Time: Highlight Plus's renderer feature added to " + path);
+            }
+            if (changed) AssetDatabase.SaveAssets();
         }
 
         /// <summary>A gold outline round `go` and everything under it except lettering, off until the lab switches it on. Null without the package.</summary>

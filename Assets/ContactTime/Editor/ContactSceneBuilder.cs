@@ -35,6 +35,7 @@ namespace ContactTime.EditorTools
             if (!AssetDatabase.IsValidFolder(MatDir)) AssetDatabase.CreateFolder(RootDir, "Materials");
             if (!AssetDatabase.IsValidFolder(MeshDir)) AssetDatabase.CreateFolder(RootDir, "Meshes");
             mixallPaths = null;
+            ContactPackages.EnsureOutlineFeature();
 
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var root = new GameObject("Lab");

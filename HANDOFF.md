@@ -47,14 +47,16 @@ Checked and working:
 - Play mode runs with no errors or warnings; in it, Configure, Show (the residue goes), SetView
   and Click all do what the page expects.
 
-- Contact Time > Build for the Browser succeeds (2026-12-05: 18.0 MB, 59 s once the project is on
-  WebGL). The project has to be on the WebGL platform: building straight from the Windows platform
-  failed on `WebGLInput`, so the first run switches the platform and asks to be run again. The
-  project is on WebGL now.
+- Contact Time > Build for the Browser succeeds (2026-12-05: 18.4 MB; about 2 min after a new
+  package, a few seconds when only the page changed). The project has to be on the WebGL platform:
+  building straight from the Windows platform failed on `WebGLInput`, so the first run switches
+  the platform and asks to be run again. The project is on WebGL now. Unity names a build's files
+  after the folder it builds into, so the build is made in `Builds/ContactTime` and `docs` is then
+  replaced with a copy of it.
 - Contact Time > Open the Build in a Browser serves `docs` at
   `http://localhost:8137/` from inside the editor and opens it (checked from inside the editor:
   the page, the lab files and `model.js` are served, and nothing outside the build folder is).
-- `node Tools/contact_model_test.js` passes 32 of 32 checks of the rules.
+- `node Tools/contact_model_test.js` passes 36 of 36 checks of the rules.
 - The build was played in headless Chrome (software WebGL, about 11 frames a second): all 18
   kinds of thing in the room are found by the pointer; the storyboard's route, played with real
   mouse clicks in the room, scores 7 of 7; three failing routes give the failures expected; with
@@ -83,6 +85,12 @@ Not checked yet:
   except for the loader's own `#if` lines.
 - Bought packages (Highlight Plus, Liquid Volume Pro, Volumetric Light Beam) are reached by
   reflection, so the project compiles without them.
+- Highlight Plus (Kronnect) is in the project since 2026-12-05: `Assets/HighlightPlus`, its
+  Runtime and Editor folders copied from the Density Lab project, kept out of the repository.
+  14 of the 20 things that answer to a click get its gold outline under the pointer. The other
+  six are pointer zones (the worktop, the tap, the four bins): invisible boxes inside a bigger
+  model, with no outline yet. `ContactPackages.EnsureOutlineFeature` adds the package's renderer
+  feature to the renderers under `Assets/Settings` whenever the scene or the browser build is made.
 
 Messages, as JSON:
 
@@ -113,6 +121,11 @@ Messages, as JSON:
 - Score: five checks (Method, Spectrum, Strength, Contact, Damage), then Gloves and Hands; 7
   points. `held` (nothing let the organism out) and `damaged` (bleach above 500 ppm left on the
   steel) are reported apart; `passed` needs both right.
+- The right column shows the procedure: nine numbered steps from `ContactModel.steps`, drawn in
+  the other labs' routine style (a step done turns green; the first one not done is marked Next
+  and shows its how-to). The steps give the order and leave the scored choices to the student; a
+  green step means done, not done well. What is in hand, the bleach dilution chooser, the clock
+  and the Wait buttons sit under the room.
 - For tests, `window.ContactTime` has `click(item)`, `dilute(parts)`, `wait(minutes)`,
   `restart()`, `level()`, `result()` and `roomView()`.
 - Not in yet: bleach losing chlorine with age, the biochemistry lens, the mixing trap, the cloth
