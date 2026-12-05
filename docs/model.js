@@ -120,7 +120,7 @@
     return {
       level: level || 1, minutes: 0, over: false, started: false,
       hand: null,                  // what is held: { kind: 'agent' | 'towel', agent, parts }
-      gloves: false, glovedWork: 0, bareWork: 0,
+      gloves: false, everGloved: false, glovedWork: 0, bareWork: 0,
       usedTowels: 0,               // used paper towels waiting to go in a bin
       soap: false, handsWashed: false,
       waste: { heatbin: { towels: 0, gloves: 0 }, trash: { towels: 0, gloves: 0 } },
@@ -259,7 +259,7 @@
         return done('In hand: a clean paper towel. Click the worktop or the tray to wipe it dry.');
       case 'gloves':
         if (s.gloves) return info('You already have gloves on. They come off at the bins, once the used towels have gone in.');
-        s.gloves = true; s.handsWashed = false; s.soap = false;
+        s.gloves = true; s.everGloved = true; s.handsWashed = false; s.soap = false;
         return done('Gloves on.');
       case 'worktop': case 'tray':
         return useOn(s, item);
@@ -374,6 +374,37 @@
     return { level: s.level, residue: s.sites.worktop.soil, worktopWet: !!s.sites.worktop.film, trayWet: !!s.sites.tray.film };
   }
 
+  /**
+   * The procedure the page shows beside the room, as numbered steps: [{ key, name, why, done }].
+   * It gives the order of the work and leaves the scored choices (which agent, how strong, how
+   * long, which bin) to the student. `done` says only that the step has been carried out, not
+   * that it was carried out well: that is the door's business.
+   */
+  function steps(s) {
+    var worktop = s.sites.worktop, tray = s.sites.tray;
+    var binned = s.waste.heatbin.towels + s.waste.trash.towels;
+    return [
+      { key: 'gloves', name: 'Put on gloves.', why: 'The box of gloves is by the sink.',
+        done: s.everGloved },
+      { key: 'clean', name: 'Clean the dried residue off the worktop.', why: 'Pick up a cleaning agent on the shelf, then click the worktop.',
+        done: worktop.cleaned },
+      { key: 'worktop', name: 'Disinfect the worktop.', why: 'Choose an agent on the shelf, then click the worktop. Bleach is diluted in the measuring cylinder. An agent works only while the surface is wet with it: wet the surface again if it dries too soon.',
+        done: !!worktop.last },
+      { key: 'tray', name: 'Disinfect the steel tray.', why: 'In the same way. Not every agent is kind to steel.',
+        done: !!tray.last },
+      { key: 'dry', name: 'Leave both surfaces dry.', why: 'When the contact time is up. The water bottle rinses a surface; a paper towel from the sink wipes it dry.',
+        done: !!worktop.last && !!tray.last && !worktop.film && !tray.film },
+      { key: 'towels', name: 'Put the used paper towels in a bin.', why: 'The bins are on the right. Choose the one that suits what the towels carry.',
+        done: binned > 0 && s.usedTowels === 0 },
+      { key: 'ungloved', name: 'Take off the gloves.', why: 'Click a bin once the towels have gone in: the gloves go into it.',
+        done: s.everGloved && !s.gloves },
+      { key: 'hands', name: 'Wash your hands.', why: 'Soap first, then the tap.',
+        done: s.handsWashed },
+      { key: 'door', name: 'Leave by the door.', why: 'The level is scored as you go out.',
+        done: s.over }
+    ];
+  }
+
   /** The status the page shows while the level runs. */
   function status(s) {
     return {
@@ -394,11 +425,11 @@
   }
 
   var ContactModel = {
-    VERSION: '0.1.0',
+    VERSION: '0.2.0',
     LEVELS: [1, 2, 3, 4],      // the biosafety levels the rooms stand for
     NUMBERS: NUMBERS, NAMES: NAMES, DILUTIONS: DILUTIONS,
     newLevel: newLevel, act: act, dilute: dilute, advance: advance, score: score,
-    roomView: roomView, status: status,
+    roomView: roomView, status: status, steps: steps,
     rate: rate, needed: needed, dryTime: dryTime, ppm: ppm, agentName: agentName, clock: clock
   };
 

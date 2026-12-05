@@ -13,8 +13,11 @@
     .job-card { margin: 0 0 6px; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 8px; background: var(--wash); font-size: 0.92rem; }
     .job-card p { margin: 0 0 6px; }
     .job-card p:last-child { margin-bottom: 0; }
-    .how-list { margin: 4px 0 0; padding-left: 1.2em; font-size: 0.9rem; }
-    .how-list li { margin-bottom: 4px; }
+    .how-line { margin: 0 0 2px; font-size: 0.9rem; color: var(--ink-soft); }
+    .sheet #procedure .routine-step { padding: 4px 0 6px; }
+    .sheet #procedure .routine-step::after { top: calc(4px + 1.45rem + 2px); bottom: -4px; }
+    .sheet #procedure .routine-step:not([data-state="next"]) .routine-why { display: none; }
+    .sheet #procedure .routine-name { font-size: 0.92rem; }
     .sheet #record-table { font-size: 0.86rem; }
     .sheet #record-table th, .sheet #record-table td, .sheet #result-table th, .sheet #result-table td, .sheet #numbers-table td, .sheet #numbers-table th { padding: 5px 8px 5px 0; text-align: left; vertical-align: top; border-top: 1px solid var(--rule); }
     .sheet #record-table thead th, .sheet #result-table thead th, .sheet #numbers-table thead th { border-top: 0; font-size: 0.8rem; color: var(--ink-soft); font-weight: 600; }
@@ -73,13 +76,10 @@
           <p>Each surface needs a kill of 5 log<sub>10</sub> (99.999%). The level is scored when you go out of the door.</p>
         </div>
 
-        <h3 class="routine-title">How to work</h3>
-        <ul class="how-list">
-          <li>Click a bottle on the shelf to pick it up, then click the worktop or the tray to use it there.</li>
-          <li>A disinfectant works only while the surface is wet with it. Watch the clock, and wet the surface again if it dries too soon.</li>
-          <li>A paper towel wipes a surface dry. The water bottle rinses it.</li>
-          <li>Gloves, soap and paper towels are at the sink. Bins are on the right.</li>
-        </ul>
+        <h3 class="routine-title">Procedure</h3>
+        <p class="how-line">To use something, click it to pick it up, then click the worktop or the tray.</p>
+        <ol class="routine" id="procedure" aria-label="Procedure"></ol>
+        <p class="fine">A green number means the step has been done, not that it was done well: the door decides that.</p>
 
         <div class="clock-bar">
           <span class="clock-label">Contact clock (min:s)</span>

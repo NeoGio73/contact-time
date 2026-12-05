@@ -117,6 +117,16 @@ check('wetted again it passes', s.sites.tray.kill >= 5, s.sites.tray.kill + ' lo
 s = play(['timer', 'timer', 0.5]);
 check('clock after two timer clicks and half a minute', M.clock(s.minutes) === '2:30', M.clock(s.minutes));
 
+// 17. The procedure: nothing done at the start, every step done after the storyboard's route.
+function doneSteps(state) { return M.steps(state).filter(function (x) { return x.done; }).map(function (x) { return x.key; }); }
+check('the procedure has nine steps, none done at the start', M.steps(M.newLevel(1)).length === 9 && doneSteps(M.newLevel(1)).length === 0);
+s = play(['gloves', 'detergent', 'worktop', 'dilute:10', 'worktop']);
+check('steps tick as they are done, in any order', doneSteps(s).join(' ') === 'gloves clean worktop', doneSteps(s).join(' '));
+s = play(['gloves', 'detergent', 'worktop', 'cylinder', 'dilute:10', 'worktop', 'tray', 1].concat(finish));
+check('all nine steps are done after the storyboard route', doneSteps(s).length === 9, doneSteps(s).join(' '));
+s = play(['ethanol70', 'worktop', 'tray', 2]);
+check('a film that dries by itself counts as dry; no gloves leaves steps 1 and 7 open', doneSteps(s).join(' ') === 'worktop tray dry', doneSteps(s).join(' '));
+
 // 16. Every number in the table has a unit and a source.
 var bad = Object.keys(M.NUMBERS).filter(function (k) { var x = M.NUMBERS[k]; return typeof x.value !== 'number' || !x.unit || ['CDC', 'Project', 'Modelled'].indexOf(x.source) < 0 || !x.note; });
 check('every number has a value, a unit, a source and a note', bad.length === 0, bad.join(', '));

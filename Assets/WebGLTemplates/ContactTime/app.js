@@ -111,8 +111,22 @@
     render();
   }
 
+  /** The numbered procedure: a step done turns green, and the first one not yet done is marked as next. */
+  function renderProcedure() {
+    var list = $('procedure'), next = !level.over;
+    list.textContent = '';
+    M.steps(level).forEach(function (step) {
+      var li = el('li', null, 'routine-step'), name = li.appendChild(el('span', step.name, 'routine-name'));
+      if (step.done) { li.setAttribute('data-state', 'done'); name.appendChild(el('span', ' (done)', 'visually-hidden')); }
+      else if (next) { li.setAttribute('data-state', 'next'); next = false; }
+      li.appendChild(el('span', step.why, 'routine-why'));
+      list.appendChild(li);
+    });
+  }
+
   function render() {
     var s = M.status(level);
+    renderProcedure();
     $('clock').textContent = s.clock;
     $('held-note').textContent = 'In hand: ' + s.hand + '. Gloves: ' + s.gloves + '. Used towels waiting for a bin: ' + s.usedTowels + '.';
     var body = $('record-body');
