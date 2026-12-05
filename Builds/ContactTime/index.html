@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Time</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317211e'/%3E%3Cpath d='M10 7h12l-6 9 6 9H10l6-9z' fill='none' stroke='%23e9c46a' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="lab.css">
+  <style>
+    /* Contact Time's own parts, on top of the shared lab stylesheet */
+    .stage-name { min-height: 1.5em; margin: 8px 0 0; font-weight: 600; color: var(--enamel-deep); }
+    .stage-name + .stage-note { margin-top: 0; }
+    .job-card { margin: 0 0 6px; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 8px; background: var(--wash); font-size: 0.92rem; }
+    .job-card p { margin: 0 0 6px; }
+    .job-card p:last-child { margin-bottom: 0; }
+    .how-list { margin: 4px 0 0; padding-left: 1.2em; font-size: 0.9rem; }
+    .how-list li { margin-bottom: 4px; }
+    .sheet #record-table { font-size: 0.86rem; }
+    .sheet #record-table th, .sheet #record-table td, .sheet #result-table th, .sheet #result-table td, .sheet #numbers-table td, .sheet #numbers-table th { padding: 5px 8px 5px 0; text-align: left; vertical-align: top; border-top: 1px solid var(--rule); }
+    .sheet #record-table thead th, .sheet #result-table thead th, .sheet #numbers-table thead th { border-top: 0; font-size: 0.8rem; color: var(--ink-soft); font-weight: 600; }
+    .sheet #record-table tbody th, .sheet #result-table tbody th { font-weight: 600; }
+    .sheet #record-table tbody th { width: 42%; }
+    .sheet #result-table tbody th { white-space: nowrap; }
+    .record-now { font-weight: 400; color: var(--ink-soft); }
+    .sheet #result-table { font-size: 0.92rem; max-width: 60rem; }
+    .sheet #result-checks { max-width: 60rem; font-size: 0.94rem; }
+    .sheet #result-checks li { padding-top: 4px; padding-bottom: 4px; }
+    .page-details { margin: 14px 0 0; max-width: 76rem; }
+    .page-details summary { cursor: pointer; font-weight: 600; color: var(--enamel-deep); }
+    .name-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 0; }
+    .name-group { min-width: 5.5rem; font-size: 0.88rem; color: var(--ink-soft); }
+    .sheet #numbers-table { font-size: 0.86rem; margin-top: 8px; }
+    .sheet #dilution-box .alert-buttons { margin-top: 4px; }
+  </style>
+</head>
+<body>
+<main class="sheet">
+
+  <header class="masthead">
+    <h1>Contact Time</h1>
+  </header>
+  <p class="prelab-note">Level 1: a teaching laboratory at biosafety level 1 (BSL-1). A first version for review. The organism is fictional, and the numbers behind the level are first-pass figures, listed at the foot of the page.</p>
+
+  <section class="part" id="part-room" aria-labelledby="room-title">
+    <h2 id="room-title"><span class="step" aria-hidden="true">1</span><span>After the practical</span></h2>
+    <div class="bench-layout">
+      <div class="stage-column">
+        <div class="stage" id="stage">
+          <canvas id="unity-canvas" tabindex="-1" aria-label="3D teaching laboratory, seen from its open side: on the left a door and a hand-washing sink, in the middle a bench with a shelf of bottles, on the right four waste bins. Everything in it can also be used from the buttons under Use the room by name."></canvas>
+          <div class="stage-cover" id="stage-cover">
+            <p id="stage-status">Setting up the room</p>
+            <div class="progress" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+          </div>
+        </div>
+        <p class="stage-name" id="stage-name" aria-hidden="true"></p>
+        <p class="stage-note" id="stage-note" role="status"></p>
+        <div class="stage-controls">
+          <div class="views" role="group" aria-label="Camera view">
+            <button type="button" class="view-button" data-view="room" aria-pressed="false">The room</button>
+            <button type="button" class="view-button" data-view="bench" aria-pressed="true">The bench</button>
+            <button type="button" class="view-button" data-view="shelf" aria-pressed="false">The shelf</button>
+            <button type="button" class="view-button" data-view="sink" aria-pressed="false">The sink</button>
+            <button type="button" class="view-button" data-view="waste" aria-pressed="false">The waste</button>
+            <button type="button" class="view-button" data-view="door" aria-pressed="false">The door</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="routine-column">
+        <div class="job-card">
+          <p><b>The job.</b> The practical is over. You worked with the bench rod, a vegetative bacterium that makes catalase. Before you leave, decontaminate the worktop, which has a dried residue on it, and the stainless-steel tray; deal with the waste; and wash your hands.</p>
+          <p>Each surface needs a kill of 5 log<sub>10</sub> (99.999%). The level is scored when you go out of the door.</p>
+        </div>
+
+        <h3 class="routine-title">How to work</h3>
+        <ul class="how-list">
+          <li>Click a bottle on the shelf to pick it up, then click the worktop or the tray to use it there.</li>
+          <li>A disinfectant works only while the surface is wet with it. Watch the clock, and wet the surface again if it dries too soon.</li>
+          <li>A paper towel wipes a surface dry. The water bottle rinses it.</li>
+          <li>Gloves, soap and paper towels are at the sink. Bins are on the right.</li>
+        </ul>
+
+        <div class="clock-bar">
+          <span class="clock-label">Contact clock (min:s)</span>
+          <span class="clock" id="clock">0:00</span>
+          <span class="clock-status" id="clock-status"></span>
+        </div>
+        <div class="clock-bar">
+          <button type="button" class="quiet-button" id="wait-1">Wait 1 min</button>
+          <button type="button" class="quiet-button" id="wait-5">Wait 5 min</button>
+          <button type="button" class="quiet-button" id="clock-toggle" aria-pressed="false">Stop the clock</button>
+        </div>
+        <p class="held-note" id="held-note" role="status"></p>
+
+        <div class="alert-box" data-kind="mistake" id="dilution-box" hidden>
+          <p class="alert-text">Dilute the bleach with water in the measuring cylinder: how strong?</p>
+          <p class="alert-buttons" id="dilution-buttons"></p>
+        </div>
+
+        <h3 class="routine-title">Bench record</h3>
+        <table class="data-table" id="record-table">
+          <thead><tr><th scope="col">Surface, and how it is now</th><th scope="col">What was done (clock time)</th></tr></thead>
+          <tbody id="record-body"></tbody>
+        </table>
+        <div class="routine-foot">
+          <button type="button" class="quiet-button" id="again-top">Start again</button>
+        </div>
+      </div>
+    </div>
+
+    <details class="page-details">
+      <summary>Use the room by name</summary>
+      <p class="fine">Each button does the same as a click on that thing in the room, for the keyboard or a screen reader.</p>
+      <div id="by-name"></div>
+    </details>
+  </section>
+
+  <section class="part" id="part-result" aria-labelledby="result-title" hidden>
+    <h2 id="result-title"><span class="step" aria-hidden="true">2</span><span id="result-title-text">At the door</span></h2>
+    <p class="lede" id="result-lede"></p>
+    <table class="data-table" id="result-table">
+      <thead><tr><th scope="col">Surface</th><th scope="col">What happened</th><th scope="col">Pass mark</th></tr></thead>
+      <tbody id="result-sites"></tbody>
+    </table>
+    <ul class="checklist" id="result-checks"></ul>
+    <p class="start-over"><button type="button" class="primary-button" id="again">Start again</button></p>
+  </section>
+
+  <details class="page-details">
+    <summary>The numbers behind this level</summary>
+    <p class="fine">Kill is counted in log<sub>10</sub> reductions and rises in a straight line with wet contact time. "CDC" is the Guideline for Disinfection and Sterilization in Healthcare Facilities (2008). "Modelled" marks a first-pass figure with no measured value behind it yet.</p>
+    <table class="data-table" id="numbers-table">
+      <thead><tr><th scope="col">Number</th><th scope="col">From</th><th scope="col">Note</th></tr></thead>
+      <tbody id="numbers-body"></tbody>
+    </table>
+  </details>
+
+</main>
+
+<script src="model.js"></script>
+<script src="app.js"></script>
+<script>
+  (function () {
+    var lab = window.ContactTime;
+    if (lab.isMock) return;
+
+    var canvas = document.querySelector("#unity-canvas");
+    var buildUrl = "Build";
+    var loaderUrl = buildUrl + "/ContactTime.loader.js";
+    var config = {
+      arguments: [],
+      dataUrl: buildUrl + "/ContactTime.data.unityweb",
+      frameworkUrl: buildUrl + "/ContactTime.framework.js.unityweb",
+      codeUrl: buildUrl + "/ContactTime.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "DefaultCompany",
+      productName: "Contact Time",
+      productVersion: "0.1.0",
+      showBanner: function (message, type) { lab.unityBanner(message, type); }
+    };
+
+    var script = document.createElement("script");
+    script.src = loaderUrl;
+    script.onload = function () {
+      createUnityInstance(canvas, config, function (progress) { lab.unityProgress(progress); })
+        .then(function (instance) { lab.attachUnity(instance); })
+        .catch(function (error) { lab.unityFailed(error); });
+    };
+    script.onerror = function () { lab.unityFailed("The lab files did not load."); };
+    document.body.appendChild(script);
+  })();
+</script>
+</body>
+</html>

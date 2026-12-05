@@ -1,0 +1,63 @@
+# Unity
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+.vs/
+.vscode/
+.vsconfig
+sysinfo.txt
+crashlytics-build.properties
+
+# Leftovers
+/_to_delete/
+
+# Rendered views for checking (remake with Contact Time > Render Views)
+/Builds/ContactTimeViews/
+/Builds/*.txt
+/Builds/*.log
+
+# Prop survey sheets: pictures of the bought packs' props (remake with Contact Time > Survey Props)
+/Builds/ContactTimeSurvey/
+
+# Left behind in the project folder by a browser build
+/Data/
+
+# Editor automation bridge (embedded package, not needed to build)
+/Packages/com.coplaydev.unity-mcp/
+
+# Bought assets: these may not be published as raw files. Only compiled builds go public.
+# Add each pack's folder here when it is imported.
+/Assets/Mixall_Studio/
+/Assets/Mixall_Studio.meta
+/Assets/HighlightPlus*/
+/Assets/HighlightPlus*.meta
+/Assets/LiquidVolumePro*/
+/Assets/LiquidVolumePro*.meta
+/Assets/VolumetricLightBeam*/
+/Assets/VolumetricLightBeam*.meta
+/Assets/Plugins/Demigiant/
+/Assets/Plugins/Demigiant.meta
+/Assets/JMO Assets/
+/Assets/JMO Assets.meta
+
+# BlenderKit models (licensed for use, not for passing on as files) and the Blender file that holds them.
+# SoapDispenser.fbx was modelled for this project and may be published.
+/Blender/
+/Assets/ContactTime/Models/GloveBox.fbx*
+/Assets/ContactTime/Models/TowelDispenser.fbx*
+/Assets/ContactTime/Models/WashBottle.fbx*
+/Assets/ContactTime/Models/Textures/
+/Assets/ContactTime/Models/Textures.meta
