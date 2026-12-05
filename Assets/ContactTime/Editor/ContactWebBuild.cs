@@ -9,14 +9,15 @@ namespace ContactTime.EditorTools
 {
     /// <summary>
     /// Makes the browser version of Contact Time. Menu: Contact Time > Build for the Browser. The
-    /// finished site lands in Builds/ContactTime next to the Assets folder; upload that whole folder
-    /// to a web host (GitHub Pages, D2L file storage) and open index.html. The result is written to
+    /// finished site lands in the folder docs next to the Assets folder, because GitHub Pages serves
+    /// a repository's docs folder: pushed to GitHub it is the live site, and the folder can also be
+    /// uploaded whole to another web host (D2L file storage). The result is written to
     /// Builds/contact_time_build_result.txt. The settings are the Density Lab project's. The project
     /// has to be on the WebGL platform: the first run switches it and asks to be run again.
     /// </summary>
     public static class ContactWebBuild
     {
-        public const string OutputFolder = "Builds/ContactTime";
+        public const string OutputFolder = "docs";
         const string ResultFile = "Builds/contact_time_build_result.txt";
 
         [MenuItem("Contact Time/Build for the Browser")]
@@ -66,6 +67,8 @@ namespace ContactTime.EditorTools
                     foreach (BuildStepMessage message in step.messages)
                         if (message.type == LogType.Error || message.type == LogType.Exception) text += "\nERROR: " + message.content;
                 File.WriteAllText(resultPath, text);
+                // tells GitHub Pages to serve the folder as it is, without its site generator
+                if (summary.result == BuildResult.Succeeded) File.WriteAllText(Path.Combine(output, ".nojekyll"), "");
                 Debug.Log("Contact Time: browser build " + summary.result + " -> " + output);
             }
             catch (System.Exception e)

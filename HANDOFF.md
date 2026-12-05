@@ -14,8 +14,11 @@ document, on four tabs: Brief, Novelty check, Chemistry model, BSL-1 storyboard.
 
 - Unity 6000.6.0f1, Universal Render Pipeline 17.6.0, project at `C:\Users\giova\Contact Time`.
 - Repository: https://github.com/NeoGio73/contact-time (public, made 2026-12-05), branch `main`.
-  It holds the source, the page and the compiled build in `Builds/ContactTime`. Bought models and
-  textures are not in it (see `.gitignore`).
+  It holds the source, the page and the compiled build in `docs`. Bought models and textures are
+  not in it (see `.gitignore`).
+- The build is published by GitHub Pages at https://neogio73.github.io/contact-time/ from the
+  `docs` folder of `main` (Pages serves only the root or `docs` of a branch, which is why the
+  build goes there). A push that changes `docs` updates the site a minute or two later.
 - `Assets/ContactTime` holds the plumbing, copied and renamed from the Density Lab project's
   HandshakeLab on 2026-12-04.
 - The scene is the BSL-1 room of the storyboard, first pass (2026-12-05): door and exit sign,
@@ -48,7 +51,7 @@ Checked and working:
   WebGL). The project has to be on the WebGL platform: building straight from the Windows platform
   failed on `WebGLInput`, so the first run switches the platform and asks to be run again. The
   project is on WebGL now.
-- Contact Time > Open the Build in a Browser serves `Builds/ContactTime` at
+- Contact Time > Open the Build in a Browser serves `docs` at
   `http://localhost:8137/` from inside the editor and opens it (checked from inside the editor:
   the page, the lab files and `model.js` are served, and nothing outside the build folder is).
 - `node Tools/contact_model_test.js` passes 32 of 32 checks of the rules.
@@ -130,7 +133,7 @@ Messages, as JSON:
 
 - Contact Time > Rebuild Scene
 - Contact Time > Render Views
-- Contact Time > Build for the Browser (output in `Builds/ContactTime`, result in
+- Contact Time > Build for the Browser (output in `docs`, result in
   `Builds/contact_time_build_result.txt`)
 - Contact Time > Open the Build in a Browser
 - `node Tools/contact_model_test.js` (from the project folder; run it after any change to `model.js`)
@@ -167,7 +170,7 @@ Messages, as JSON:
 4. Add what is not in yet: bleach age, the biochemistry lens.
 5. Download and import Medical Laboratory PBR, survey it (add a line to `ContactSurvey.Sets`),
    and use its sink, eyewash, waste bin and signs where they are better.
-6. Try the build in a D2L page and on a phone (GitHub Pages can serve `Builds/ContactTime`).
+6. Try the build in a D2L page and on a phone, from https://neogio73.github.io/contact-time/.
 7. Choose a license with the co-authors before the paper.
 8. Storyboard BSL-2 once BSL-1 has been reviewed.
 

@@ -10,7 +10,7 @@ namespace ContactTime.EditorTools
     /// <summary>
     /// Opens the browser build on this computer. Menu: Contact Time > Open the Build in a Browser.
     /// A page opened straight from the disk cannot load the lab's files, so this serves
-    /// Builds/ContactTime at http://localhost:8137/ from inside the editor and opens that address
+    /// the build (the folder docs) at http://localhost:8137/ from inside the editor and opens that address
     /// in the default browser. The address works for as long as the editor stays open and the
     /// scripts are not recompiled; choose the menu item again after that. Only this computer can
     /// reach it.

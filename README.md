@@ -21,11 +21,14 @@ concepts, not operating procedures.
 
 ## Run it
 
-`Builds/ContactTime` is the compiled site. A page opened straight from the disk cannot load the
-lab's files, so serve that folder over HTTP:
+Online: https://neogio73.github.io/contact-time/
+
+The folder `docs` is the compiled site, which GitHub Pages serves at that address. To run it on
+your own computer, serve that folder over HTTP (a page opened straight from the disk cannot load
+the lab's files):
 
 - in Unity, choose Contact Time > Open the Build in a Browser, or
-- from `Builds/ContactTime`, run `python -m http.server 8000` and open `http://localhost:8000/`.
+- from `docs`, run `python -m http.server 8000` and open `http://localhost:8000/`.
 
 Everything in the room can also be used from the buttons under "Use the room by name", for the
 keyboard or a screen reader.
