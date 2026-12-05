@@ -194,11 +194,12 @@
    ['The door', ['door']]].forEach(function (group) {
     var line = el('div', null, 'name-line');
     line.appendChild(el('span', group[0], 'name-group'));
+    var buttons = line.appendChild(el('div', null, 'name-buttons'));      // its own box, so a second row starts under the first button
     group[1].forEach(function (item) {
       var b = el('button', M.NAMES[item], 'quiet-button');
       b.type = 'button';
       b.addEventListener('click', function () { click(item); });
-      line.appendChild(b);
+      buttons.appendChild(b);
     });
     $('by-name').appendChild(line);
   });

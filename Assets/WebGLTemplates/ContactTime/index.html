@@ -27,8 +27,9 @@
     .sheet #result-checks li { padding-top: 4px; padding-bottom: 4px; }
     .page-details { margin: 14px 0 0; max-width: 76rem; }
     .page-details summary { cursor: pointer; font-weight: 600; color: var(--enamel-deep); }
-    .name-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 0; }
-    .name-group { min-width: 5.5rem; font-size: 0.88rem; color: var(--ink-soft); }
+    .name-line { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: baseline; gap: 6px; margin: 8px 0 0; }
+    .name-group { font-size: 0.88rem; color: var(--ink-soft); }
+    .name-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
     .sheet #numbers-table { font-size: 0.86rem; margin-top: 8px; }
     .sheet #dilution-box .alert-buttons { margin-top: 4px; }
   </style>
