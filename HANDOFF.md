@@ -62,7 +62,9 @@ Checked and working:
 
 Not checked yet:
 
-- The build has not been tried on a person's own browser, in D2L, or on a phone.
+- The live address loads in a desktop browser on this computer (2026-12-05): the room draws, the
+  wet films show, and the storyboard's route, played through the page's own calls, scores 7 of 7.
+  Nobody has yet played it by hand there, and it has not been tried in D2L or on a phone.
 - The numbers in `model.js` that are marked Modelled have no measured value behind them yet.
 - One console warning in the browser: the pipeline's FSR upscaling shader is stripped, so its
   post-processing pass does not run. Nothing in the room uses it.
